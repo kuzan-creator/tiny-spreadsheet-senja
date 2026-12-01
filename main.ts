@@ -25,7 +25,7 @@ function P(src){
  const cm=bn(bn(bn(bn(bn(un,['^']),['*','/']),['+','-']),['&']),['=','<>','<','>','<=','>=']);
  return cm();
 }
-const Z=Date.UTC(1899,11,30)/864e5;
+const Z=-25569;
 const[V,J,K,L,M,H,S]=['#VALUE!','#DIV/0!','#N/A','#REF!','#NUM!','#NAME?','#CIRC!'].map(c=>({e:c}));
 const fin=x=>x-x?M:x;
 const NR=/^\s*([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?)\s*(%?)\s*$/;
@@ -59,7 +59,7 @@ function W(t){
  const nm=a=>{const o=[];for(const n of a){const q=rc(n);if(q){for(const v of al(q)){if(v?.e)return v;if(typeof v=='number')o.push(v)}}else{const v=N(ev(n));if(v.e)return v;o.push(v)}}return o};
  const lk=(v,l,t)=>{let f=-1;for(let k=0;k<l.length;k++){const x=l[k];if(x==null||x.e||R(x)!=R(v))continue;const o=Q(x,v);if(!t){if(!o)return k}else if(t>0?o<=0:o>=0)f=k;else break}return f};
  const wh=v=>v.e?v:Math.trunc(v);
- const sm=x=>x.reduce((s,y)=>s+y,0);
+ const sm=x=>eval(x.join('+')||0);
  const ex=(a,h)=>{const x=nm(a);if(x.e)return x;let m=x.length?x[0]:0;for(const y of x)(h?y>m:y<m)&&(m=y);return m};
  const sd=(a,l)=>{
   const t=T(ev(a[0]));if(t.e)return t;
